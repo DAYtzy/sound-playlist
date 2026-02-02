@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Playlist Sound</title>
+<style>
+body{
+  background:#111;
+  color:white;
+  text-align:center;
+  font-family:sans-serif;
+  padding:40px;
+}
+button{padding:10px 15px}
+</style>
+</head>
+<body>
+
+<h2>🎧 Playlist Sound Otomatis</h2>
+
+<input type="file" id="sound1" accept="audio/*"><br><br>
+<input type="file" id="sound2" accept="audio/*"><br><br>
+
+<button onclick="start()">Play</button>
+
+<br><br>
+<audio id="player" controls></audio>
+
+<script>
+function start(){
+  const s1 = sound1.files[0];
+  const s2 = sound2.files[0];
+
+  if(!s1 || !s2){
+    alert("Masukkan 2 sound dulu!");
+    return;
+  }
+
+  const playlist = [
+    URL.createObjectURL(s1),
+    URL.createObjectURL(s2)
+  ];
+
+  let index = 0;
+  player.src = playlist[index];
+  player.play();
+
+  player.onended = () => {
+    index++;
+    if(index < playlist.length){
+      player.src = playlist[index];
+      player.play();
+    }
+  };
+}
+</script>
+
+</body>
+</html>
